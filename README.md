@@ -41,4 +41,12 @@ The transformation preserved sales amounts, order groupings, customer IDs and th
 - **Power BI report** — Open `Internova_Customer_Intelligence_Report.pbip` from the full Power BI project folder. Start with *Customer Performance Overview* for the sales trend, then use *Customer Re-engagement* to see the individual accounts behind the risk figures.
 - **Dataset preparation** — `rebase_internova_dates.py` creates the simulated reporting dataset. To reproduce it, set `SOURCE` and `OUTPUT` to your local CSV paths and run `python rebase_internova_dates.py`. The script checks that row counts, distinct orders, customer counts, sales totals and shipping lead times are preserved.
 
-**Author** · Sybil Yan
+
+<img width="776" height="466" alt="Screenshot 2026-12-05 163346" src="https://github.com/user-attachments/assets/8d689e7c-afd6-446d-9600-a68a014bae2f" />
+
+<img width="734" height="423" alt="Screenshot 2026-12-06 153851" src="https://github.com/user-attachments/assets/ff884a41-1675-436b-8ec2-61ebff1308ad" />
+
+<img width="744" height="420" alt="Screenshot 2026-12-06 153919" src="https://github.com/user-attachments/assets/cd6867f6-a63b-41d1-9b92-a2e11f12ae0a" />
+
+<img width="743" height="417" alt="Screenshot 2026-12-06 154235" src="https://github.com/user-attachments/assets/d8e578b5-b8a1-4fec-9c61-992a5d70aded" />
+
