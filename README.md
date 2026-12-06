@@ -1,0 +1,41 @@
+# Internova Workspaces | Retail Customer Intelligence
+
+I built a Microsoft Fabric Lakehouse and a four-page Power BI report for the Internova Workspaces internship. The project explores three questions a retail team can act on: What drove sales growth? How many customers came back? Which customers should be prioritised for follow-up?
+
+In the simulated 2025 reporting year, sales grew **20.30%** while average order value fell **6.21%**. Customers placed more orders, and a larger share of the previous year’s customers returned. The customer analysis also identified **9 high-priority accounts** for follow-up.
+
+## Dataset
+
+The project uses a historical Superstore retail dataset with **9,800 order lines**, representing **4,922 distinct orders**, **793 customers** and **2,261,536.78 in total sales**.
+
+I shifted the original 2015–2018 order dates forward by seven years to create a simulated **2022–2025** reporting period. The transformation preserved sales amounts, order groupings, customer IDs and the number of days between ordering and shipping. All year references below use this simulated timeline.
+
+## From raw CSV to Power BI
+
+| Layer | What I built |
+|---|---|
+| Bronze | Stored the original retail CSV in OneLake as a reference for validation. |
+| Silver | Used PySpark to parse dates, standardise data types and validate sales values and row counts. |
+| Gold | Built a Delta star schema with one row per order line in the sales fact table. Five dimensions describe the customer, product, date, geography and shipping mode. |
+| Reporting | Queried the Gold tables with T-SQL and used DAX measures in Power BI to analyse sales, order value, purchasing frequency and retention. |
+
+## Data quality checks
+
+- **Recovered 292 misread sales values.** Incorrect handling of quotation marks during CSV import understated sales by **24,403.62**. After correcting the parser, I reconciled the total of **2,261,536.78** across the Silver tables, Gold tables and Fabric SQL analytics endpoint.
+- **Prevented duplicate sales in product joins.** I found **32 product IDs** associated with multiple product names. I created product keys that distinguished those records and verified that joining the dimensions preserved all **9,800 order lines**, with zero unmatched dimension keys.
+
+## Power BI report
+
+| Report page | Analysis and findings |
+|---|---|
+| **Customer Performance Overview** | Tracked revenue, distinct orders, average order value and repeat purchasing. From 2024 to 2025, orders rose from **1,295 to 1,661**. That increase in volume explains how sales grew even as average order value fell from **463.47 to 434.71**. |
+| **Customer Segmentation** | Scored customers using recency, frequency and monetary value (RFM): days since their last order, number of distinct orders and total spend. At the end of 2025, **115 customers** met the rule-based criteria for the at-risk segment. |
+| **Customer Re-engagement** | Built a ranked worklist using changes in spending and purchase frequency. Of the 115 flagged customers, **27 spent less in 2025 than in 2024**, and **9 met the highest follow-up priority**. The worklist shows each customer’s sales change, days since last purchase and recommended action. |
+| **Retention and Cohort Analysis** | Annual retention rose from **72.33% in 2023** to **86.93% in 2025**, when **552 of the 635 customers active in 2024** purchased again. A monthly cohort heatmap groups customers by their first observed purchase month and tracks subsequent purchases through month 12. |
+
+## Exploring the project
+
+- **Power BI report** — Open `Internova_Customer_Intelligence_Report.pbip` from the full Power BI project folder. Start with *Customer Performance Overview* for the sales trend, then use *Customer Re-engagement* to see the individual accounts behind the risk figures.
+- **Dataset preparation** — `rebase_internova_dates.py` creates the simulated reporting dataset. To reproduce it, set `SOURCE` and `OUTPUT` to your local CSV paths and run `python rebase_internova_dates.py`. The script checks that row counts, distinct orders, customer counts, sales totals and shipping lead times are preserved.
+
+**Author** · Sybil Yan
