@@ -2,13 +2,13 @@
 
 I built a Microsoft Fabric Lakehouse and a four-page Power BI report for the Internova Workspaces internship. The project explores three questions a retail team can act on: What drove sales growth? How many customers came back? Which customers should be prioritised for follow-up?
 
-In the simulated 2025 reporting year, sales grew **20.30%** while average order value fell **6.21%**. Customers placed more orders, and a larger share of the previous year’s customers returned. The customer analysis also identified **9 high-priority accounts** for follow-up.
+In the 2025 reporting year, sales grew **20.30%** while average order value fell **6.21%**. Customers placed more orders, and a larger share of the previous year’s customers returned. The customer analysis also identified **9 high-priority accounts** for follow-up.
 
 ## Dataset
 
 The project uses a historical Superstore retail dataset with **9,800 order lines**, representing **4,922 distinct orders**, **793 customers** and **2,261,536.78 in total sales**.
 
-I shifted the original 2015–2018 order dates forward by seven years to create a simulated **2022–2025** reporting period. The transformation preserved sales amounts, order groupings, customer IDs and the number of days between ordering and shipping. All year references below use this simulated timeline.
+The transformation preserved sales amounts, order groupings, customer IDs and the number of days between ordering and shipping. All year references below use this simulated timeline.
 
 ## From raw CSV to Power BI
 
@@ -23,6 +23,9 @@ I shifted the original 2015–2018 order dates forward by seven years to create 
 
 - **Recovered 292 misread sales values.** Incorrect handling of quotation marks during CSV import understated sales by **24,403.62**. After correcting the parser, I reconciled the total of **2,261,536.78** across the Silver tables, Gold tables and Fabric SQL analytics endpoint.
 - **Prevented duplicate sales in product joins.** I found **32 product IDs** associated with multiple product names. I created product keys that distinguished those records and verified that joining the dimensions preserved all **9,800 order lines**, with zero unmatched dimension keys.
+
+<img width="1122" height="1402" alt="Internova Workspaces Retail Analytics Framework" src="https://github.com/user-attachments/assets/00b0b297-ccc4-4510-a84f-b22613861e8a" />
+
 
 ## Power BI report
 
