@@ -36,10 +36,11 @@ The transformation preserved sales amounts, order groupings, customer IDs and th
 | **Customer Re-engagement** | Built a ranked worklist using changes in spending and purchase frequency. Of the 115 flagged customers, **27 spent less in 2025 than in 2024**, and **9 met the highest follow-up priority**. The worklist shows each customer’s sales change, days since last purchase and recommended action. |
 | **Retention and Cohort Analysis** | Annual retention rose from **72.33% in 2023** to **86.93% in 2025**, when **552 of the 635 customers active in 2024** purchased again. A monthly cohort heatmap groups customers by their first observed purchase month and tracks subsequent purchases through month 12. |
 
-## Exploring the project
+## Project walkthrough
 
-- **Power BI report** — Open `Internova_Customer_Intelligence_Report.pbip` from the full Power BI project folder. Start with *Customer Performance Overview* for the sales trend, then use *Customer Re-engagement* to see the individual accounts behind the risk figures.
-- **Dataset preparation** — `rebase_internova_dates.py` creates the simulated reporting dataset. To reproduce it, set `SOURCE` and `OUTPUT` to your local CSV paths and run `python rebase_internova_dates.py`. The script checks that row counts, distinct orders, customer counts, sales totals and shipping lead times are preserved.
+1. [Follow the data from CSV to Power BI](#from-raw-csv-to-power-bi) to see how the Bronze, Silver and Gold layers fit together.
+2. [Review the data quality checks](#data-quality-checks) to see how I corrected 292 misread sales values and verified that joins preserved all 9,800 order lines.
+3. [Explore the 4 Power BI report pages](#power-bi-report), then scroll to the screenshots below for the sales overview, customer segmentation, re-engagement priorities and retention analysis.
 
 
 <img width="776" height="466" alt="Screenshot 2026-12-05 163346" src="https://github.com/user-attachments/assets/8d689e7c-afd6-446d-9600-a68a014bae2f" />
